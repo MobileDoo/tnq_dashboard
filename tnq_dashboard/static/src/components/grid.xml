@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tnq_dashboard.Grid">
+        <div class="o_tnq_dash_grid" t-ref="this.gridRef" t-att-style="this.gridStyle"
+             t-att-class="{'o_tnq_dash_grid_edit': this.props.editMode}">
+            <t t-foreach="this.props.items" t-as="item" t-key="item.id">
+                <OptDashboardGadget item="item"
+                                    filters="this.props.filters"
+                                    refreshTick="this.props.refreshTick"
+                                    editMode="this.props.editMode"
+                                    dragging="this.drag.id === item.id"
+                                    onConfigure="this.props.onConfigure"
+                                    onRemove="this.props.onRemove"
+                                    onPointerDown.bind="this.onGadgetPointerDown"/>
+            </t>
+        </div>
+    </t>
+
+</templates>

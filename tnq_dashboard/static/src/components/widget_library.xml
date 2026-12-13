@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tnq_dashboard.WidgetLibrary">
+        <aside class="o_tnq_dash_library d-flex flex-column border-start bg-view">
+            <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-2">
+                <h5 class="mb-0">Widget library</h5>
+                <button class="btn btn-link btn-sm p-0 text-muted" title="Close" t-on-click="() => this.props.onClose()">
+                    <i class="oi" data-icon="close"/>
+                </button>
+            </div>
+            <div class="px-3 pb-2">
+                <input type="search" class="form-control form-control-sm o_tnq_dash_library_search" placeholder="Search widgets..."
+                       t-att-value="this.state.search" t-on-input="(ev) => this.state.search = ev.target.value"/>
+            </div>
+            <div class="flex-grow-1 overflow-auto px-3 pb-3">
+                <div class="o_tnq_dash_library_group">
+                    <div class="o_tnq_dash_library_category text-uppercase small text-muted fw-bold mt-2 mb-1">Gadgets</div>
+                    <t t-foreach="this.specials" t-as="special" t-key="special.key">
+                        <div class="o_tnq_dash_library_entry d-flex align-items-start gap-2 p-2 rounded"
+                             t-att-data-key="special.key" t-on-click="() => this.props.onAddSpecial(special.key)">
+                            <i class="oi oi-lg text-primary mt-1" t-att-data-icon="special.icon"/>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-bold" t-out="special.name"/>
+                                <div class="small text-muted" t-out="special.description"/>
+                            </div>
+                            <i class="oi text-muted mt-1" data-icon="add"/>
+                        </div>
+                    </t>
+                </div>
+                <div t-foreach="this.groups" t-as="group" t-key="group.category" class="o_tnq_dash_library_group">
+                    <div class="o_tnq_dash_library_category d-flex justify-content-between text-uppercase small text-muted fw-bold mt-3 mb-1"
+                         role="button" t-on-click="() => this.toggle(group.category)">
+                        <span t-out="group.category"/>
+                        <span t-out="group.sources.length"/>
+                    </div>
+                    <t t-if="!this.state.collapsed[group.category]">
+                        <div t-foreach="group.sources" t-as="source" t-key="source.id"
+                             class="o_tnq_dash_library_entry d-flex align-items-start gap-2 p-2 rounded"
+                             t-att-data-code="source.code" t-att-title="source.description"
+                             t-on-click="() => this.props.onAddSource(source)">
+                            <i class="oi oi-lg text-primary mt-1" t-att-data-icon="this.icon(source)"/>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-bold text-truncate" t-out="source.name"/>
+                                <div t-if="source.description" class="small text-muted o_tnq_dash_clamp" t-out="source.description"/>
+                            </div>
+                            <i class="oi text-muted mt-1" data-icon="add"/>
+                        </div>
+                    </t>
+                </div>
+                <div t-if="!this.groups.length and this.state.search" class="text-muted small mt-3">No widget matches your search.</div>
+            </div>
+        </aside>
+    </t>
+
+</templates>

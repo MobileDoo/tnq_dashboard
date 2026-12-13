@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Generic sources that only rely on base / mail models -->
+    <record id="src_activities_by_type" model="tnq.dashboard.source">
+        <field name="name">Activities by type</field>
+        <field name="code">general.activities_by_type</field>
+        <field name="category">Activities</field>
+        <field name="sequence">10</field>
+        <field name="description">Open activities you can see, grouped by activity type.</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">chart</field>
+        <field name="res_model">mail.activity</field>
+        <field name="groupby">activity_type_id</field>
+        <field name="measure">__count</field>
+        <field name="default_params">{"chart": "doughnut"}</field>
+    </record>
+    <record id="src_activities_by_user" model="tnq.dashboard.source">
+        <field name="name">Activities by assignee</field>
+        <field name="code">general.activities_by_user</field>
+        <field name="category">Activities</field>
+        <field name="sequence">20</field>
+        <field name="description">Open activities you can see, grouped by assigned user.</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">chart</field>
+        <field name="res_model">mail.activity</field>
+        <field name="groupby">user_id</field>
+        <field name="measure">__count</field>
+        <field name="default_params">{"order": "__count desc", "limit": 10}</field>
+    </record>
+    <record id="src_my_overdue_activities" model="tnq.dashboard.source">
+        <field name="name">My overdue activities</field>
+        <field name="code">general.my_overdue_activities</field>
+        <field name="category">Activities</field>
+        <field name="sequence">30</field>
+        <field name="description">Number of your activities whose due date is past.</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">number</field>
+        <field name="res_model">mail.activity</field>
+        <field name="domain">[('user_id', '=', uid), ('date_deadline', '&lt;', today)]</field>
+        <field name="measure">__count</field>
+    </record>
+    <record id="src_my_activities_today" model="tnq.dashboard.source">
+        <field name="name">My activities due today</field>
+        <field name="code">general.my_activities_today</field>
+        <field name="category">Activities</field>
+        <field name="sequence">40</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">number</field>
+        <field name="res_model">mail.activity</field>
+        <field name="domain">[('user_id', '=', uid), ('date_deadline', '=', today)]</field>
+        <field name="measure">__count</field>
+    </record>
+    <record id="src_my_activities_by_week" model="tnq.dashboard.source">
+        <field name="name">My activities by due week</field>
+        <field name="code">general.my_activities_by_week</field>
+        <field name="category">Activities</field>
+        <field name="sequence">50</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">chart</field>
+        <field name="res_model">mail.activity</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="groupby">date_deadline:week</field>
+        <field name="measure">__count</field>
+    </record>
+    <record id="src_my_activities" model="tnq.dashboard.source">
+        <field name="name">My next activities</field>
+        <field name="code">general.my_activities</field>
+        <field name="category">Activities</field>
+        <field name="sequence">60</field>
+        <field name="description">Your next activities, overdue first.</field>
+        <field name="source_type">method</field>
+        <field name="payload_type">table</field>
+        <field name="res_model">mail.activity</field>
+        <field name="method_name">_tnq_dash_my_activities</field>
+    </record>
+    <record id="src_activity_health" model="tnq.dashboard.source">
+        <field name="name">My activities on time</field>
+        <field name="code">general.activity_health</field>
+        <field name="category">Activities</field>
+        <field name="sequence">70</field>
+        <field name="description">Share of your activities that are not overdue.</field>
+        <field name="source_type">method</field>
+        <field name="payload_type">gauge</field>
+        <field name="value_format">percent</field>
+        <field name="res_model">mail.activity</field>
+        <field name="method_name">_tnq_dash_activity_completion</field>
+    </record>
+    <record id="src_new_contacts" model="tnq.dashboard.source">
+        <field name="name">New contacts</field>
+        <field name="code">general.new_contacts</field>
+        <field name="category">Contacts</field>
+        <field name="sequence">10</field>
+        <field name="description">Contacts created in the period (compared with the previous period).</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">number</field>
+        <field name="res_model">res.partner</field>
+        <field name="date_field">create_date</field>
+        <field name="measure">__count</field>
+    </record>
+    <record id="src_contacts_by_country" model="tnq.dashboard.source">
+        <field name="name">Contacts by country</field>
+        <field name="code">general.contacts_by_country</field>
+        <field name="category">Contacts</field>
+        <field name="sequence">20</field>
+        <field name="source_type">read_group</field>
+        <field name="payload_type">chart</field>
+        <field name="res_model">res.partner</field>
+        <field name="groupby">country_id</field>
+        <field name="measure">__count</field>
+        <field name="default_params">{"order": "__count desc", "limit": 10}</field>
+    </record>
+</odoo>

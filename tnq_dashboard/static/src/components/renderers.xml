@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tnq_dashboard.NumberCard">
+        <div class="o_tnq_dash_number d-flex flex-column justify-content-center h-100">
+            <div class="d-flex align-items-baseline flex-wrap gap-2">
+                <span class="o_tnq_dash_number_value" t-out="this.formatted"/>
+                <t t-set="delta" t-value="this.delta"/>
+                <span t-if="delta" class="o_tnq_dash_delta fw-bold" t-att-class="'text-' + delta.tone"
+                      t-att-title="delta.title">
+                    <t t-out="delta.arrow"/> <t t-out="delta.percent"/>
+                </span>
+            </div>
+            <div t-if="delta" class="text-muted small">vs <t t-out="delta.previous"/> previous period</div>
+            <t t-set="target" t-value="this.target"/>
+            <div t-if="target" class="mt-1">
+                <div class="d-flex justify-content-between small text-muted">
+                    <span>Target <t t-out="target.label"/></span>
+                    <span><t t-out="target.percent"/>%</span>
+                </div>
+                <div class="progress o_tnq_dash_progress">
+                    <div class="progress-bar" t-att-class="target.percent >= 100 ? 'bg-success' : ''"
+                         t-att-style="'width: ' + target.percent + '%'"/>
+                </div>
+            </div>
+            <svg t-if="this.sparkline" class="o_tnq_dash_sparkline mt-1" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <polyline t-att-points="this.sparkline" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div t-if="this.props.payload.help" class="text-muted small mt-1 text-truncate" t-att-title="this.props.payload.help" t-out="this.props.payload.help"/>
+        </div>
+    </t>
+
+    <t t-name="tnq_dashboard.ChartCard">
+        <div class="o_tnq_dash_chart h-100 position-relative">
+            <div t-if="this.isEmpty" class="o_tnq_dash_empty">No data for this period</div>
+            <canvas t-else="" t-ref="this.chart.ref"/>
+        </div>
+    </t>
+
+    <t t-name="tnq_dashboard.TableCard">
+        <div class="o_tnq_dash_table h-100 d-flex flex-column">
+            <div class="flex-grow-1 overflow-auto">
+                <table class="table table-sm table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th t-foreach="this.props.payload.columns or []" t-as="column" t-key="column.key"
+                                t-att-class="{'text-end': this.isNumeric(column)}" t-out="column.label"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="this.props.payload.rows or []" t-as="row" t-key="row_index"
+                            t-att-class="this.rowClass(row)" t-on-click="() => this.openRecord(row)">
+                            <td t-foreach="this.props.payload.columns or []" t-as="column" t-key="column.key"
+                                t-att-class="{'text-end': this.isNumeric(column)}" t-out="this.cell(row, column)"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="!(this.props.payload.rows or []).length" class="o_tnq_dash_empty">Nothing to show</div>
+            </div>
+            <div t-if="this.props.payload.action or this.props.payload.count" class="d-flex justify-content-between align-items-center small text-muted pt-1">
+                <span t-if="this.props.payload.count">
+                    <t t-out="(this.props.payload.rows or []).length"/> / <t t-out="this.props.payload.count"/>
+                </span>
+                <button t-if="this.props.payload.action" class="btn btn-link btn-sm p-0" t-on-click="() => this.openAll()">Open list</button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="tnq_dashboard.GaugeCard">
+        <div class="o_tnq_dash_gauge h-100 d-flex flex-column align-items-center justify-content-center">
+            <svg viewBox="0 0 200 118" class="w-100 h-100">
+                <path d="M 20 100 A 80 80 0 0 1 180 100" class="o_tnq_dash_gauge_track" fill="none" stroke-width="18" stroke-linecap="round"/>
+                <path t-if="this.valuePath" t-att-d="this.valuePath" t-att-class="'text-' + this.tone" stroke="currentColor"
+                      fill="none" stroke-width="18" stroke-linecap="round"/>
+                <t t-set="marker" t-value="this.targetMarker"/>
+                <line t-if="marker" t-att-x1="marker.x1" t-att-y1="marker.y1" t-att-x2="marker.x2" t-att-y2="marker.y2"
+                      class="o_tnq_dash_gauge_target" stroke-width="3"/>
+                <text x="100" y="92" text-anchor="middle" class="o_tnq_dash_gauge_value" t-out="this.fmt(this.props.payload.value)"/>
+                <text x="20" y="116" text-anchor="middle" class="o_tnq_dash_gauge_bound" t-out="this.fmt(this.bounds.min)"/>
+                <text x="180" y="116" text-anchor="middle" class="o_tnq_dash_gauge_bound" t-out="this.fmt(this.bounds.max)"/>
+            </svg>
+            <div t-if="this.props.payload.help" class="text-muted small text-center text-truncate w-100" t-att-title="this.props.payload.help" t-out="this.props.payload.help"/>
+        </div>
+    </t>
+
+    <t t-name="tnq_dashboard.TextCard">
+        <div class="o_tnq_dash_text h-100 overflow-auto" t-out="this.html"/>
+    </t>
+
+</templates>

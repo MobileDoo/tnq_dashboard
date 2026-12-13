@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tnq_dashboard.DashboardAction">
+        <div class="o_action o_tnq_dashboard_action d-flex flex-column h-100">
+            <ControlPanel>
+                <t t-set-slot="control-panel-buttons">
+                    <Dropdown>
+                        <button class="btn btn-primary o_tnq_dash_switcher text-truncate">
+                            <t t-if="this.dashboard" t-out="this.dashboard.name"/>
+                            <t t-else="">Dashboards</t>
+                        </button>
+                        <t t-set-slot="content">
+                            <t t-if="this.state.list.mine.length">
+                                <div class="dropdown-header">My dashboards</div>
+                                <DropdownItem t-foreach="this.state.list.mine" t-as="d" t-key="d.id"
+                                              class="{'o_tnq_dash_switch_item': true, 'active': this.dashboard and d.id === this.dashboard.id}"
+                                              onSelected="() => this.openDashboard(d.id)">
+                                    <i t-if="d.id === this.state.list.default_id" class="oi me-1" data-icon="home" title="Default"/>
+                                    <i t-elif="d.is_favorite" class="oi oi-filled text-warning me-1" data-icon="star"/>
+                                    <t t-out="d.name"/>
+                                </DropdownItem>
+                            </t>
+                            <t t-if="this.state.list.shared.length">
+                                <div class="dropdown-header">Shared with me</div>
+                                <DropdownItem t-foreach="this.state.list.shared" t-as="d" t-key="d.id"
+                                              class="{'o_tnq_dash_switch_item': true, 'active': this.dashboard and d.id === this.dashboard.id}"
+                                              onSelected="() => this.openDashboard(d.id)">
+                                    <i t-if="d.id === this.state.list.default_id" class="oi me-1" data-icon="home" title="Default"/>
+                                    <i t-elif="d.is_favorite" class="oi oi-filled text-warning me-1" data-icon="star"/>
+                                    <t t-out="d.name"/> <span class="text-muted small">· <t t-out="d.owner"/></span>
+                                </DropdownItem>
+                            </t>
+                            <div t-if="this.hasDashboards" class="dropdown-divider"/>
+                            <DropdownItem class="'o_tnq_dash_new'" onSelected="() => this.createDashboard()">
+                                <i class="oi me-1" data-icon="add"/> New dashboard
+                            </DropdownItem>
+                            <DropdownItem class="'o_tnq_dash_from_template'" onSelected="() => this.openTemplateGallery()">
+                                <i class="oi me-1" data-icon="grid_view"/> Create from template
+                            </DropdownItem>
+                            <DropdownItem class="'o_tnq_dash_import'" onSelected="() => this.importJson()">
+                                <i class="oi me-1" data-icon="upload"/> Import JSON
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                    <input type="file" accept=".json,application/json" class="d-none" t-ref="this.fileInputRef"
+                           t-on-change="(ev) => this.onImportFile(ev)"/>
+                </t>
+
+                <t t-set-slot="control-panel-actions">
+                    <div t-if="this.dashboard" class="o_tnq_dash_filters d-flex flex-wrap align-items-center gap-2">
+                        <select class="form-select form-select-sm w-auto o_tnq_dash_filter_range" title="Period"
+                                t-on-change="(ev) => this.onDateRangeChange(ev)">
+                            <option t-foreach="this.state.options.date_ranges" t-as="range" t-key="range.id" t-att-value="range.id"
+                                    t-att-selected="range.id === this.state.filters.date_range" t-out="range.name"/>
+                        </select>
+                        <t t-if="this.isCustomRange">
+                            <input type="date" class="form-control form-control-sm w-auto o_tnq_dash_filter_from"
+                                   t-att-value="this.state.filters.date_from" t-on-change="(ev) => this.setFilter('date_from', ev.target.value)"/>
+                            <span class="text-muted">→</span>
+                            <input type="date" class="form-control form-control-sm w-auto o_tnq_dash_filter_to"
+                                   t-att-value="this.state.filters.date_to" t-on-change="(ev) => this.setFilter('date_to', ev.target.value)"/>
+                        </t>
+                        <select t-if="this.state.options.departments.length" class="form-select form-select-sm w-auto o_tnq_dash_filter_department"
+                                title="Department" t-on-change="(ev) => this.onDepartmentChange(ev)">
+                            <option value="" t-att-selected="!this.state.filters.department_id">All departments</option>
+                            <option t-foreach="this.state.options.departments" t-as="dep" t-key="dep.id" t-att-value="dep.id"
+                                    t-att-selected="dep.id === this.state.filters.department_id" t-out="dep.name"/>
+                        </select>
+                        <select t-if="this.state.options.companies.length" class="form-select form-select-sm w-auto o_tnq_dash_filter_company"
+                                title="Company" t-on-change="(ev) => this.onCompanyChange(ev)">
+                            <option value="" t-att-selected="!(this.state.filters.company_ids or []).length">All my companies</option>
+                            <option t-foreach="this.state.options.companies" t-as="company" t-key="company.id" t-att-value="company.id"
+                                    t-att-selected="(this.state.filters.company_ids or []).includes(company.id)" t-out="company.name"/>
+                        </select>
+                    </div>
+                </t>
+
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-if="this.dashboard">
+                        <span t-if="this.badge" class="badge text-bg-light border align-self-center o_tnq_dash_badge" t-out="this.badge"/>
+                        <button class="btn btn-light o_tnq_dash_favorite" title="Favorite" t-on-click="() => this.toggleFavorite()">
+                            <i class="oi" t-att-class="{'oi-filled text-warning': this.dashboard.is_favorite}" data-icon="star"/>
+                        </button>
+                        <button class="btn btn-light o_tnq_dash_reload" title="Refresh all gadgets" t-on-click="() => this.reloadGadgets()">
+                            <i class="oi" data-icon="refresh"/>
+                        </button>
+                        <t t-if="this.canEdit">
+                            <button t-if="this.state.editMode" class="btn btn-light o_tnq_dash_library_toggle" title="Widget library"
+                                    t-on-click="() => this.state.showLibrary = !this.state.showLibrary">
+                                <i class="oi" data-icon="widgets"/>
+                            </button>
+                            <button class="btn o_tnq_dash_edit" t-att-class="this.state.editMode ? 'btn-primary' : 'btn-secondary'"
+                                    t-on-click="() => this.toggleEdit()">
+                                <t t-if="this.state.editMode"><i class="oi me-1" data-icon="check"/>Done</t>
+                                <t t-else=""><i class="oi me-1" data-icon="edit"/>Edit</t>
+                            </button>
+                        </t>
+                        <button t-else="" class="btn btn-secondary o_tnq_dash_duplicate_edit" t-on-click="() => this.duplicateDashboard()">
+                            <i class="oi me-1" data-icon="content_copy"/>Duplicate to edit
+                        </button>
+                        <Dropdown>
+                            <button class="btn btn-light o_tnq_dash_more" title="More">
+                                <i class="oi" data-icon="more_vert"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-if="this.canEdit" class="'o_tnq_dash_settings'" onSelected="() => this.openSettings()">
+                                    <i class="oi me-1" data-icon="settings"/> Settings
+                                </DropdownItem>
+                                <DropdownItem t-if="this.canEdit and !this.dashboard.is_template" class="'o_tnq_dash_share'" onSelected="() => this.openShare()">
+                                    <i class="oi me-1" data-icon="share"/> Share
+                                </DropdownItem>
+                                <DropdownItem t-if="this.canEdit" class="'o_tnq_dash_save_filters'" onSelected="() => this.saveFiltersAsDefault()">
+                                    <i class="oi me-1" data-icon="filter_alt"/> Save filters as default
+                                </DropdownItem>
+                                <DropdownItem t-if="!this.dashboard.is_default" class="'o_tnq_dash_set_default'" onSelected="() => this.setAsDefault()">
+                                    <i class="oi me-1" data-icon="home"/> Set as my default
+                                </DropdownItem>
+                                <DropdownItem class="'o_tnq_dash_duplicate'" onSelected="() => this.duplicateDashboard()">
+                                    <i class="oi me-1" data-icon="content_copy"/> Duplicate
+                                </DropdownItem>
+                                <DropdownItem class="'o_tnq_dash_export'" onSelected="() => this.exportJson()">
+                                    <i class="oi me-1" data-icon="download"/> Export JSON
+                                </DropdownItem>
+                                <DropdownItem t-if="this.canEdit" class="'o_tnq_dash_delete text-danger'" onSelected="() => this.deleteDashboard()">
+                                    <i class="oi me-1" data-icon="delete"/> Delete
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </t>
+                </t>
+            </ControlPanel>
+
+            <div class="o_content o_tnq_dash_content d-flex flex-grow-1 overflow-hidden">
+                <div class="flex-grow-1 overflow-auto p-3 o_tnq_dash_main">
+                    <div t-if="this.state.loading" class="o_tnq_dash_skeleton p-3">
+                        <div class="o_tnq_dash_skeleton_line w-25"/>
+                        <div class="o_tnq_dash_skeleton_block"/>
+                    </div>
+                    <t t-elif="!this.dashboard">
+                        <div class="o_tnq_dash_welcome text-center mx-auto my-5">
+                            <i class="oi oi-4x text-primary opacity-50" data-icon="grid_view"/>
+                            <h3 class="mt-3">Build your first dashboard</h3>
+                            <p class="text-muted">Start from a ready-made template for your industry, or assemble your own gadgets from the widget library.</p>
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                <button class="btn btn-primary o_tnq_dash_from_template_cta" t-on-click="() => this.openTemplateGallery()">Create from template</button>
+                                <button class="btn btn-secondary" t-on-click="() => this.createDashboard()">Blank dashboard</button>
+                                <button class="btn btn-light" t-on-click="() => this.importJson()">Import JSON</button>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <p t-if="this.dashboard.description and !this.state.editMode" class="text-muted small mb-2" t-out="this.dashboard.description"/>
+                        <div t-if="!this.dashboard.items.length" class="o_tnq_dash_welcome text-center mx-auto my-5">
+                            <h4>This dashboard is empty</h4>
+                            <p t-if="this.canEdit" class="text-muted">
+                                <t t-if="this.state.editMode">Pick widgets from the library on the right.</t>
+                                <t t-else="">Click <b>Edit</b> and pick widgets from the library.</t>
+                            </p>
+                        </div>
+                        <OptDashboardGrid t-key="this.dashboard.id"
+                                          items="this.dashboard.items"
+                                          columns="this.dashboard.columns"
+                                          filters="this.state.filters"
+                                          refreshTick="this.state.refreshTick"
+                                          editMode="this.state.editMode"
+                                          onConfigure.bind="this.configureItem"
+                                          onRemove.bind="this.removeItem"
+                                          onLayoutChange.bind="this.onLayoutChange"/>
+                    </t>
+                </div>
+                <OptWidgetLibrary t-if="this.dashboard and this.state.editMode and this.state.showLibrary"
+                                  sources="this.state.sources"
+                                  onAddSource.bind="this.addSource"
+                                  onAddSpecial.bind="this.addSpecial"
+                                  onClose="() => this.state.showLibrary = false"/>
+            </div>
+        </div>
+    </t>
+
+</templates>

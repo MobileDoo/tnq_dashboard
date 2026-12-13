@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="template_my_work" model="tnq.dashboard">
+        <field name="name">My work overview</field>
+        <field name="description">Personal activities, deadlines and contacts. Uses only standard base / Discuss data, so it works in every database.</field>
+        <field name="is_template" eval="True"/>
+        <field name="industry">general</field>
+        <field name="owner_id" ref="base.user_root"/>
+        <field name="date_range">this_month</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="template_my_work_overdue" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_my_overdue_activities"/>
+        <field name="name">Overdue activities</field>
+        <field name="x">0</field><field name="y">0</field><field name="w">3</field><field name="h">2</field>
+    </record>
+    <record id="template_my_work_today" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_my_activities_today"/>
+        <field name="name">Due today</field>
+        <field name="x">3</field><field name="y">0</field><field name="w">3</field><field name="h">2</field>
+    </record>
+    <record id="template_my_work_contacts" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_new_contacts"/>
+        <field name="name">New contacts</field>
+        <field name="x">6</field><field name="y">0</field><field name="w">3</field><field name="h">2</field>
+    </record>
+    <record id="template_my_work_health" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_activity_health"/>
+        <field name="name">Activities on time</field>
+        <field name="x">9</field><field name="y">0</field><field name="w">3</field><field name="h">4</field>
+    </record>
+    <record id="template_my_work_text" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="item_type">text</field>
+        <field name="name">How to use this dashboard</field>
+        <field name="config" eval="{'text': '**Welcome!** Click **Edit** to rearrange gadgets (drag the header, resize from the bottom-right corner), open the *widget library* to add more, or change the period in the header. Every number is computed with *your* access rights.'}"/>
+        <field name="x">0</field><field name="y">2</field><field name="w">9</field><field name="h">2</field>
+    </record>
+    <record id="template_my_work_by_type" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_activities_by_type"/>
+        <field name="display">doughnut</field>
+        <field name="x">0</field><field name="y">4</field><field name="w">4</field><field name="h">4</field>
+    </record>
+    <record id="template_my_work_by_week" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_my_activities_by_week"/>
+        <field name="display">bar</field>
+        <field name="x">4</field><field name="y">4</field><field name="w">4</field><field name="h">4</field>
+    </record>
+    <record id="template_my_work_by_user" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_activities_by_user"/>
+        <field name="display">hbar</field>
+        <field name="x">8</field><field name="y">4</field><field name="w">4</field><field name="h">4</field>
+    </record>
+    <record id="template_my_work_table" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="source_id" ref="src_my_activities"/>
+        <field name="x">0</field><field name="y">8</field><field name="w">6</field><field name="h">4</field>
+    </record>
+    <record id="template_my_work_companies" model="tnq.dashboard.item">
+        <field name="dashboard_id" ref="template_my_work"/>
+        <field name="item_type">records</field>
+        <field name="name">Companies</field>
+        <field name="config" eval="{'res_model': 'res.partner', 'domain': &quot;[('is_company', '=', True)]&quot;, 'fields': ['name', 'email', 'country_id'], 'limit': 10, 'order': 'create_date desc'}"/>
+        <field name="x">6</field><field name="y">8</field><field name="w">6</field><field name="h">4</field>
+    </record>
+</odoo>

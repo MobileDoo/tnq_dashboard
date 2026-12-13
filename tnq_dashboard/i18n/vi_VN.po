@@ -1,0 +1,1620 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tnq_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 02:23+0000\n"
+"PO-Revision-Date: 2026-12-06 02:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: tnq_dashboard
+#: model:ir.module.module,description:base.module_tnq_dashboard
+msgid ""
+"\n"
+"Configurable dashboards for the Optimize suite.\n"
+"\n"
+"* 12-column grid, drag to move and corner drag to resize gadgets\n"
+"* Widget library built from ``tnq.dashboard.source`` (any module can add sources)\n"
+"* Number / chart / table / gauge / text gadgets, \"Filter results\" record lists\n"
+"* Global filters (relative date range, department, company) passed to every gadget\n"
+"* Templates gallery grouped by industry, duplicate, share (read-only), default dashboard\n"
+"* JSON export / import\n"
+"* Data is always computed with the viewer's access rights\n"
+msgstr ""
+"\n"
+"Dashboard tùy biến cho bộ Optimize.\n"
+"\n"
+"* Lưới 12 cột, kéo để di chuyển và kéo góc để thay đổi kích thước widget\n"
+"* Thư viện widget xây dựng từ ``tnq.dashboard.source`` (mọi module đều có thể bổ sung nguồn)\n"
+"* Widget dạng số / biểu đồ / bảng / đồng hồ đo / văn bản, danh sách bản ghi \"Kết quả lọc\"\n"
+"* Bộ lọc chung (khoảng thời gian tương đối, phòng ban, công ty) áp dụng cho mọi widget\n"
+"* Thư viện mẫu theo ngành, nhân bản, chia sẻ (chỉ xem), dashboard mặc định\n"
+"* Xuất / nhập JSON\n"
+"* Dữ liệu luôn được tính theo quyền truy cập của người xem\n"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "# Heading, **bold**, *italic*, `code`, - list, [link](https://...)"
+msgstr ""
+"# Tiêu đề, **đậm**, *nghiêng*, `mã`, - danh sách, [liên kết](https://...)"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/mail_activity.py:0
+msgid "%(late)s overdue out of %(total)s activities"
+msgstr "%(late)s quá hạn trên tổng số %(total)s hoạt động"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "%s (copy)"
+msgstr "%s (bản sao)"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "%s is not a template."
+msgstr "%s không phải là mẫu."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "A data source gadget needs a data source."
+msgstr "Widget dạng nguồn dữ liệu cần có nguồn dữ liệu."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_activities_by_user
+msgid "Activities by assignee"
+msgstr "Hoạt động theo người phụ trách"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_activities_by_type
+msgid "Activities by type"
+msgstr "Hoạt động theo loại"
+
+#. module: tnq_dashboard
+#: model:ir.model,name:tnq_dashboard.model_mail_activity
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Add a column..."
+msgstr "Thêm cột..."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Add gadget"
+msgstr "Thêm widget"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/template_gallery_dialog.xml:0
+msgid "All"
+msgstr "Tất cả"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "All departments"
+msgstr "Tất cả phòng ban"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "All my companies"
+msgstr "Tất cả công ty của tôi"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__all
+msgid "All time"
+msgstr "Toàn bộ thời gian"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_search
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__area
+msgid "Area chart"
+msgstr "Biểu đồ vùng"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Ascending"
+msgstr "Tăng dần"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__refresh_interval
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__refresh_interval
+msgid "Auto refresh (minutes)"
+msgstr "Tự động làm mới (phút)"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Average"
+msgstr "Trung bình"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__bar
+msgid "Bar chart"
+msgstr "Biểu đồ cột"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Blank dashboard"
+msgstr "Dashboard trống"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Build your first dashboard"
+msgstr "Tạo dashboard đầu tiên của bạn"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__can_edit
+msgid "Can Edit"
+msgstr "Có thể chỉnh sửa"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Choose a data source."
+msgstr "Chọn nguồn dữ liệu."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "Choose a model for this gadget."
+msgstr "Chọn model cho widget này."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Choose a model."
+msgstr "Chọn model."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Click"
+msgstr "Nhấn"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.xml:0
+msgid "Close"
+msgstr "Đóng"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Columns"
+msgstr "Cột"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Company"
+msgstr "Công ty"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__config
+msgid "Config"
+msgstr "Cấu hình"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.xml:0
+msgid "Configure"
+msgstr "Cấu hình"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Configure gadget"
+msgstr "Cấu hình widget"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_contacts_by_country
+msgid "Contacts by country"
+msgstr "Liên hệ theo quốc gia"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,description:tnq_dashboard.src_new_contacts
+msgid "Contacts created in the period (compared with the previous period)."
+msgstr "Liên hệ được tạo trong kỳ (so với kỳ trước)."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Count"
+msgstr "Số lượng"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+#: code:addons/tnq_dashboard/static/src/dialogs/template_gallery_dialog.js:0
+msgid "Create from template"
+msgstr "Tạo từ mẫu"
+
+#. module: tnq_dashboard
+#: model_terms:ir.actions.act_window,help:tnq_dashboard.action_tnq_dashboard_list
+msgid "Create your first dashboard"
+msgstr "Tạo dashboard đầu tiên của bạn"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__create_uid
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__create_date
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__custom
+msgid "Custom range"
+msgstr "Khoảng tùy chọn"
+
+#. module: tnq_dashboard
+#: model:ir.model,name:tnq_dashboard.model_tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__dashboard_id
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Dashboard created from the template. It is yours to customize."
+msgstr "Đã tạo dashboard từ mẫu. Bạn có thể tùy chỉnh theo ý mình."
+
+#. module: tnq_dashboard
+#: model:ir.model,name:tnq_dashboard.model_tnq_dashboard_source
+msgid "Dashboard data source"
+msgstr "Nguồn dữ liệu dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Dashboard duplicated: you can now edit your copy."
+msgstr "Đã nhân bản dashboard: giờ bạn có thể chỉnh sửa bản sao của mình."
+
+#. module: tnq_dashboard
+#: model:ir.model,name:tnq_dashboard.model_tnq_dashboard_item
+msgid "Dashboard gadget"
+msgstr "Widget dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Dashboard imported with warnings"
+msgstr "Đã nhập dashboard kèm cảnh báo"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Dashboard imported."
+msgstr "Đã nhập dashboard."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_res_users__tnq_default_dashboard_id
+msgid "Dashboard opened by Optimize > Dashboards > My dashboards."
+msgstr "Dashboard được mở từ Optimize > Dashboard > Dashboard của tôi."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Dashboard settings"
+msgstr "Thiết lập dashboard"
+
+#. module: tnq_dashboard
+#: model:ir.actions.act_window,name:tnq_dashboard.action_tnq_dashboard_templates
+msgid "Dashboard templates"
+msgstr "Mẫu dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+#: model:ir.ui.menu,name:tnq_dashboard.menu_tnq_dashboards
+msgid "Dashboards"
+msgstr "Dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__source_id
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__item_type__source
+msgid "Data source"
+msgstr "Nguồn dữ liệu"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Day"
+msgstr "Ngày"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__auto
+msgid "Default"
+msgstr "Mặc định"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__filter_company_ids
+msgid "Default companies"
+msgstr "Công ty mặc định"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_res_users__tnq_default_dashboard_id
+msgid "Default dashboard"
+msgstr "Dashboard mặc định"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__filter_department_id
+msgid "Default department"
+msgstr "Phòng ban mặc định"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+msgid "Default filters"
+msgstr "Bộ lọc mặc định"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Default order"
+msgstr "Thứ tự mặc định"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__date_range
+msgid "Default period"
+msgstr "Kỳ mặc định"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Delete"
+msgstr "Xóa"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Delete \"%s\"? This cannot be undone."
+msgstr "Xóa \"%s\"? Thao tác này không thể hoàn tác."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Delete dashboard"
+msgstr "Xóa dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Descending"
+msgstr "Giảm dần"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form_settings
+msgid "Description shown in the template gallery"
+msgstr "Mô tả hiển thị trong thư viện mẫu"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__display
+msgid "Display"
+msgstr "Hiển thị"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__display_name
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__display_name
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_source__display_name
+#: model:ir.model.fields,field_description:tnq_dashboard.field_res_users__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/mail_activity.py:0
+msgid "Document"
+msgstr "Tài liệu"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Done"
+msgstr "Xong"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__doughnut
+msgid "Doughnut chart"
+msgstr "Biểu đồ vành khuyên"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/mail_activity.py:0
+msgid "Due date"
+msgstr "Hạn chót"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Duplicate"
+msgstr "Nhân bản"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Duplicate to edit"
+msgstr "Nhân bản để chỉnh sửa"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Export JSON"
+msgstr "Xuất JSON"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Favorite"
+msgstr "Yêu thích"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__favorite_user_ids
+msgid "Favorite of"
+msgstr "Được yêu thích bởi"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Filter"
+msgstr "Bộ lọc"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__item_type__records
+msgid "Filter results"
+msgstr "Kết quả lọc"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Filters saved as the dashboard defaults."
+msgstr "Đã lưu bộ lọc làm mặc định của dashboard."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__date_from
+msgid "From"
+msgstr "Từ"
+
+#. module: tnq_dashboard
+#: model:ir.model.constraint,message:tnq_dashboard.constraint_tnq_dashboard_item_size_positive
+msgid "Gadget position and size must be positive."
+msgstr "Vị trí và kích thước widget phải là số dương."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard_item__config
+msgid ""
+"Gadget settings: params (dict merged into the source params), groupby, "
+"measure, limit, order, target, min, max, thresholds, color; records gadgets:"
+" res_model, domain, fields, limit, order, date_field; text gadgets: text "
+"(Markdown)."
+msgstr ""
+"Thiết lập widget: params (dict được gộp vào params của nguồn), groupby, "
+"measure, limit, order, target, min, max, thresholds, color; widget danh sách"
+" bản ghi: res_model, domain, fields, limit, order, date_field; widget văn "
+"bản: text (Markdown)."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__item_type
+msgid "Gadget type"
+msgstr "Loại widget"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "Gadget “%(name)s” skipped: unknown data source %(code)s."
+msgstr ""
+"Đã bỏ qua widget “%(name)s”: không xác định được nguồn dữ liệu %(code)s."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "Gadget “%s” skipped: you cannot use its data source."
+msgstr "Đã bỏ qua widget “%s”: bạn không có quyền dùng nguồn dữ liệu của nó."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.xml:0
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__item_ids
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_list
+msgid "Gadgets"
+msgstr "Widget"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__gauge
+msgid "Gauge"
+msgstr "Đồng hồ đo"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Gauge maximum"
+msgstr "Giá trị tối đa của đồng hồ đo"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__industry__general
+msgid "General"
+msgstr "Chung"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__columns
+msgid "Grid columns"
+msgstr "Số cột lưới"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Group by"
+msgstr "Nhóm theo"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form_share
+msgid "Groups..."
+msgstr "Nhóm người dùng..."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__h
+msgid "Height"
+msgstr "Chiều cao"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__hbar
+msgid "Horizontal bar chart"
+msgstr "Biểu đồ thanh ngang"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard_item__display
+msgid ""
+"How the data is displayed; 'Default' uses the shape returned by the source."
+msgstr "Cách hiển thị dữ liệu; 'Mặc định' dùng dạng hiển thị do nguồn trả về."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_mail_activity__id
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__id
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__id
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_source__id
+#: model:ir.model.fields,field_description:tnq_dashboard.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__industry__it_outsourcing
+msgid "IT Outsourcing"
+msgstr "Gia công phần mềm (IT Outsourcing)"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard__filter_department_id
+msgid "Id of an hr.department (only used when the HR app is installed)."
+msgstr "Id của một hr.department (chỉ dùng khi đã cài ứng dụng Nhân sự)."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Import JSON"
+msgstr "Nhập JSON"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "Imported dashboard"
+msgstr "Dashboard đã nhập"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__industry
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_search
+msgid "Industry"
+msgstr "Ngành"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Interval"
+msgstr "Khoảng thời gian"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__is_favorite
+msgid "Is Favorite"
+msgstr "Là yêu thích"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__is_mine
+msgid "Is Mine"
+msgstr "Của tôi"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__item_count
+msgid "Item Count"
+msgstr "Số widget"
+
+#. module: tnq_dashboard
+#: model:ir.module.module,summary:base.module_tnq_dashboard
+msgid ""
+"Jira-like configurable dashboards: drag & drop gadgets, templates, sharing, "
+"global filters"
+msgstr ""
+"Dashboard tùy biến kiểu Jira: kéo thả widget, mẫu, chia sẻ, bộ lọc chung"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "Label"
+msgstr "Nhãn"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__last_365
+msgid "Last 12 months"
+msgstr "12 tháng qua"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__last_30
+msgid "Last 30 days"
+msgstr "30 ngày qua"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__last_90
+msgid "Last 90 days"
+msgstr "90 ngày qua"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__write_uid
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__write_date
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__last_month
+msgid "Last month"
+msgstr "Tháng trước"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__last_year
+msgid "Last year"
+msgstr "Năm trước"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__line
+msgid "Line chart"
+msgstr "Biểu đồ đường"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.js:0
+msgid "List records of any model matching a filter"
+msgstr "Liệt kê bản ghi của bất kỳ model nào khớp với bộ lọc"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Lower is better"
+msgstr "Càng thấp càng tốt"
+
+#. module: tnq_dashboard
+#: model:ir.actions.act_window,name:tnq_dashboard.action_tnq_dashboard_list
+#: model:ir.ui.menu,name:tnq_dashboard.menu_tnq_dashboard_manage
+msgid "Manage dashboards"
+msgstr "Quản lý dashboard"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__industry__manufacturing
+msgid "Manufacturing"
+msgstr "Sản xuất"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Max"
+msgstr "Tối đa"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Max groups"
+msgstr "Số nhóm tối đa"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Measure"
+msgstr "Chỉ tiêu đo"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard__share_group_ids
+msgid "Members of these groups can view (not edit) the dashboard."
+msgstr ""
+"Thành viên của các nhóm này có thể xem (không thể chỉnh sửa) dashboard."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Min"
+msgstr "Tối thiểu"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Model"
+msgstr "Model"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Month"
+msgstr "Tháng"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "More"
+msgstr "Thêm"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Move left"
+msgstr "Di chuyển sang trái"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Move right"
+msgstr "Di chuyển sang phải"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_my_activities_by_week
+msgid "My activities by due week"
+msgstr "Hoạt động của tôi theo tuần đến hạn"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_my_activities_today
+msgid "My activities due today"
+msgstr "Hoạt động của tôi đến hạn hôm nay"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_activity_health
+msgid "My activities on time"
+msgstr "Hoạt động đúng hạn của tôi"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+#: model:ir.actions.client,name:tnq_dashboard.action_tnq_dashboard_client
+#: model:ir.ui.menu,name:tnq_dashboard.menu_tnq_dashboard_my
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_search
+msgid "My dashboards"
+msgstr "Dashboard của tôi"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_my_activities
+msgid "My next activities"
+msgstr "Hoạt động sắp tới của tôi"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_my_overdue_activities
+msgid "My overdue activities"
+msgstr "Hoạt động quá hạn của tôi"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.item,name:tnq_dashboard.template_my_work_contacts
+#: model:tnq.dashboard.source,name:tnq_dashboard.src_new_contacts
+msgid "New contacts"
+msgstr "Liên hệ mới"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "New dashboard"
+msgstr "Dashboard mới"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.xml:0
+msgid "No data for this period"
+msgstr "Không có dữ liệu trong kỳ này"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "No grouping (single number)"
+msgstr "Không nhóm (một con số duy nhất)"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/template_gallery_dialog.xml:0
+msgid "No template is available yet."
+msgstr "Chưa có mẫu nào."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.xml:0
+msgid "No widget matches your search."
+msgstr "Không có widget nào khớp với tìm kiếm."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Not filtered"
+msgstr "Không lọc"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.js:0
+msgid "Notes, instructions or links"
+msgstr "Ghi chú, hướng dẫn hoặc liên kết"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.xml:0
+msgid "Nothing to show"
+msgstr "Không có gì để hiển thị"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__number
+msgid "Number"
+msgstr "Số"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,description:tnq_dashboard.src_my_overdue_activities
+msgid "Number of your activities whose due date is past."
+msgstr "Số hoạt động của bạn đã quá hạn chót."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "Only executives can create dashboard templates."
+msgstr "Chỉ Ban điều hành mới có thể tạo mẫu dashboard."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "Only executives can publish or unpublish dashboard templates."
+msgstr "Chỉ Ban điều hành mới có thể công bố hoặc hủy công bố mẫu dashboard."
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_list
+msgid "Open"
+msgstr "Mở"
+
+#. module: tnq_dashboard
+#: model_terms:ir.actions.act_window,help:tnq_dashboard.action_tnq_dashboard_list
+msgid ""
+"Open <b>My dashboards</b> to build one visually or start from a template."
+msgstr "Mở <b>Dashboard của tôi</b> để tạo trực quan hoặc bắt đầu từ một mẫu."
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,description:tnq_dashboard.src_activities_by_type
+msgid "Open activities you can see, grouped by activity type."
+msgstr "Các hoạt động đang mở mà bạn có thể xem, nhóm theo loại hoạt động."
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,description:tnq_dashboard.src_activities_by_user
+msgid "Open activities you can see, grouped by assigned user."
+msgstr "Các hoạt động đang mở mà bạn có thể xem, nhóm theo người được giao."
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+msgid "Open dashboard"
+msgstr "Mở dashboard"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.xml:0
+msgid "Open list"
+msgstr "Mở danh sách"
+
+#. module: tnq_dashboard
+#: model:ir.module.module,shortdesc:base.module_tnq_dashboard
+msgid "Optimize Suite - Dashboards"
+msgstr "Optimize Suite - Dashboard"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__industry__other
+msgid "Other"
+msgstr "Khác"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__owner_id
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_search
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form_share
+msgid ""
+"People you share with can view this dashboard (with their own data access "
+"rights) and duplicate it to make their own version. Only you can edit it."
+msgstr ""
+"Những người được chia sẻ có thể xem dashboard này (theo quyền truy cập dữ "
+"liệu của chính họ) và nhân bản để tạo phiên bản riêng. Chỉ bạn mới có thể "
+"chỉnh sửa."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Period"
+msgstr "Kỳ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Period filter on"
+msgstr "Lọc theo kỳ trên trường"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Pick widgets from the library on the right."
+msgstr "Chọn widget từ thư viện bên phải."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__pie
+msgid "Pie chart"
+msgstr "Biểu đồ tròn"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Preview"
+msgstr "Xem trước"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__preview_image
+msgid "Preview Image"
+msgstr "Ảnh xem trước"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.js:0
+msgid "Previous period: %s"
+msgstr "Kỳ trước: %s"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Quarter"
+msgstr "Quý"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Records shown"
+msgstr "Số bản ghi hiển thị"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.xml:0
+msgid "Refresh"
+msgstr "Làm mới"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Refresh all gadgets"
+msgstr "Làm mới tất cả widget"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard__refresh_interval
+msgid "Reload every gadget periodically; 0 disables it."
+msgstr "Tải lại định kỳ mọi widget; 0 để tắt."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.xml:0
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Remove \"%s\" from this dashboard?"
+msgstr "Gỡ \"%s\" khỏi dashboard này?"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Remove gadget"
+msgstr "Gỡ widget"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.xml:0
+msgid "Resize"
+msgstr "Thay đổi kích thước"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.xml:0
+msgid "Retry"
+msgstr "Thử lại"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Save"
+msgstr "Lưu"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Save filters as default"
+msgstr "Lưu bộ lọc làm mặc định"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.xml:0
+msgid "Search widgets..."
+msgstr "Tìm widget..."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Select a data source..."
+msgstr "Chọn nguồn dữ liệu..."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__sequence
+msgid "Sequence"
+msgstr "Thứ tự"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__industry__services
+msgid "Services"
+msgstr "Dịch vụ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Set as my default"
+msgstr "Đặt làm mặc định của tôi"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Settings"
+msgstr "Thiết lập"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Share"
+msgstr "Chia sẻ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Share dashboard"
+msgstr "Chia sẻ dashboard"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,description:tnq_dashboard.src_activity_health
+msgid "Share of your activities that are not overdue."
+msgstr "Tỷ lệ hoạt động của bạn chưa quá hạn."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "Shared by %s"
+msgstr "Được chia sẻ bởi %s"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__share_group_ids
+msgid "Shared with groups"
+msgstr "Được chia sẻ với nhóm"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_search
+msgid "Shared with me"
+msgstr "Được chia sẻ với tôi"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__share_user_ids
+msgid "Shared with users"
+msgstr "Được chia sẻ với người dùng"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+msgid "Sharing"
+msgstr "Chia sẻ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Sort by"
+msgstr "Sắp xếp theo"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Source default"
+msgstr "Mặc định của nguồn"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Source default ("
+msgstr "Mặc định của nguồn ("
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__stacked_bar
+msgid "Stacked bar chart"
+msgstr "Biểu đồ cột chồng"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid ""
+"Start from a ready-made template for your industry, or assemble your own "
+"gadgets from the widget library."
+msgstr ""
+"Bắt đầu từ một mẫu có sẵn cho ngành của bạn, hoặc tự lắp ghép các widget từ "
+"thư viện widget."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Sum"
+msgstr "Tổng"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/mail_activity.py:0
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__display__table
+msgid "Table"
+msgstr "Bảng"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.xml:0
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Target"
+msgstr "Mục tiêu"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__is_template
+msgid "Template"
+msgstr "Mẫu"
+
+#. module: tnq_dashboard
+#: model:ir.ui.menu,name:tnq_dashboard.menu_tnq_dashboard_templates
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_search
+msgid "Templates"
+msgstr "Mẫu"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard__is_template
+msgid "Templates are visible to every user in the template gallery."
+msgstr "Mẫu hiển thị với mọi người dùng trong thư viện mẫu."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+msgid "Text (Markdown)"
+msgstr "Văn bản (Markdown)"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.js:0
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard_item__item_type__text
+msgid "Text / Markdown"
+msgstr "Văn bản / Markdown"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "The data source of this gadget no longer exists."
+msgstr "Nguồn dữ liệu của widget này không còn tồn tại."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "The data source returned an invalid payload."
+msgstr "Nguồn dữ liệu trả về dữ liệu không hợp lệ."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "The file is not valid JSON."
+msgstr "Tệp không phải là JSON hợp lệ."
+
+#. module: tnq_dashboard
+#: model:ir.model.constraint,message:tnq_dashboard.constraint_tnq_dashboard_columns_range
+msgid "The grid must have between 1 and 24 columns."
+msgstr "Lưới phải có từ 1 đến 24 cột."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "The layout could not be saved."
+msgstr "Không thể lưu bố cục."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "The model %s cannot be listed."
+msgstr "Không thể liệt kê model %s."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "The start date must be before the end date."
+msgstr "Ngày bắt đầu phải trước ngày kết thúc."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,help:tnq_dashboard.field_tnq_dashboard__share_user_ids
+msgid "These users can view (not edit) the dashboard."
+msgstr "Những người dùng này có thể xem (không thể chỉnh sửa) dashboard."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "This dashboard does not exist or is not shared with you."
+msgstr "Dashboard này không tồn tại hoặc không được chia sẻ với bạn."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "This dashboard is empty"
+msgstr "Dashboard này đang trống"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "This dashboard now opens by default."
+msgstr "Dashboard này giờ sẽ được mở mặc định."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "This dashboard was exported by a newer version and cannot be imported."
+msgstr "Dashboard này được xuất từ phiên bản mới hơn nên không thể nhập."
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "This file is not an Optimize dashboard export."
+msgstr "Tệp này không phải là bản xuất dashboard của Optimize."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+#: code:addons/tnq_dashboard/static/src/components/gadget.js:0
+msgid "This gadget could not be loaded."
+msgstr "Không thể tải widget này."
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__this_month
+msgid "This month"
+msgstr "Tháng này"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__this_quarter
+msgid "This quarter"
+msgstr "Quý này"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__date_range__this_year
+msgid "This year"
+msgstr "Năm nay"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.xml:0
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__name
+msgid "Title"
+msgstr "Tiêu đề"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard__date_to
+msgid "To"
+msgstr "Đến"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields.selection,name:tnq_dashboard.selection__tnq_dashboard__industry__trading
+msgid "Trading & Distribution"
+msgstr "Thương mại & Phân phối"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/mail_activity.py:0
+msgid "Type"
+msgstr "Loại"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard_item.py:0
+msgid "Undefined"
+msgstr "Chưa xác định"
+
+#. module: tnq_dashboard
+#. odoo-python
+#: code:addons/tnq_dashboard/models/tnq_dashboard.py:0
+msgid "Unknown gadget type %s skipped."
+msgstr "Đã bỏ qua loại widget không xác định %s."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.xml:0
+msgid "Unsupported data"
+msgstr "Dữ liệu không được hỗ trợ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/gadget.js:0
+msgid "Untitled gadget"
+msgstr "Widget chưa đặt tên"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/template_gallery_dialog.xml:0
+msgid "Use template"
+msgstr "Dùng mẫu"
+
+#. module: tnq_dashboard
+#: model:ir.model,name:tnq_dashboard.model_res_users
+msgid "User"
+msgstr "Người dùng"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form_share
+msgid "Users..."
+msgstr "Người dùng..."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Week"
+msgstr "Tuần"
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+msgid "What is this dashboard for?"
+msgstr "Dashboard này dùng để làm gì?"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/widget_library.xml:0
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "Widget library"
+msgstr "Thư viện widget"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__w
+msgid "Width"
+msgstr "Chiều rộng"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__x
+msgid "X"
+msgstr "X"
+
+#. module: tnq_dashboard
+#: model:ir.model.fields,field_description:tnq_dashboard.field_tnq_dashboard_item__y
+msgid "Y"
+msgstr "Y"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/gadget_config_dialog.js:0
+msgid "Year"
+msgstr "Năm"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,description:tnq_dashboard.src_my_activities
+msgid "Your next activities, overdue first."
+msgstr "Các hoạt động sắp tới của bạn, ưu tiên hoạt động quá hạn."
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.xml:0
+msgid "and pick widgets from the library."
+msgstr "và chọn widget từ thư viện."
+
+#. module: tnq_dashboard
+#: model_terms:ir.ui.view,arch_db:tnq_dashboard.tnq_dashboard_view_form
+msgid "e.g. Production overview"
+msgstr "VD: Tổng quan sản xuất"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dialogs/template_gallery_dialog.xml:0
+msgid "gadgets"
+msgstr "widget"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/utils/format.js:0
+msgid "h"
+msgstr "giờ"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.js:0
+msgid "new"
+msgstr "mới"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.xml:0
+msgid "previous period"
+msgstr "kỳ trước"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/components/renderers.xml:0
+msgid "vs"
+msgstr "so với"
+
+#. module: tnq_dashboard
+#. odoo-javascript
+#: code:addons/tnq_dashboard/static/src/dashboard_action.js:0
+msgid "“%s” added to the dashboard."
+msgstr "Đã thêm “%s” vào dashboard."
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_activities_by_type
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_activities_by_user
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_activity_health
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_my_activities
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_my_activities_by_week
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_my_activities_today
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_my_overdue_activities
+msgid "Activities"
+msgstr "Hoạt động"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.item,name:tnq_dashboard.template_my_work_health
+msgid "Activities on time"
+msgstr "Hoạt động đúng hạn"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.item,name:tnq_dashboard.template_my_work_companies
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_contacts_by_country
+#: model:tnq.dashboard.source,category:tnq_dashboard.src_new_contacts
+msgid "Contacts"
+msgstr "Liên hệ"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.item,name:tnq_dashboard.template_my_work_today
+msgid "Due today"
+msgstr "Đến hạn hôm nay"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.item,name:tnq_dashboard.template_my_work_text
+msgid "How to use this dashboard"
+msgstr "Cách dùng dashboard này"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard,name:tnq_dashboard.template_my_work
+msgid "My work overview"
+msgstr "Tổng quan công việc của tôi"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard.item,name:tnq_dashboard.template_my_work_overdue
+msgid "Overdue activities"
+msgstr "Hoạt động quá hạn"
+
+#. module: tnq_dashboard
+#: model:tnq.dashboard,description:tnq_dashboard.template_my_work
+msgid ""
+"Personal activities, deadlines and contacts. Uses only standard base / "
+"Discuss data, so it works in every database."
+msgstr ""
+"Hoạt động cá nhân, hạn chót và liên hệ. Chỉ dùng dữ liệu chuẩn (base / Thảo "
+"luận) nên chạy được trên mọi cơ sở dữ liệu."

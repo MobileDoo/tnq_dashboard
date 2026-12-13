@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tnq_dashboard.Gadget">
+        <div class="o_tnq_dash_gadget card" t-att-style="this.gridStyle" t-att-data-id="this.props.item.id"
+             t-att-class="{'o_tnq_dash_editing': this.props.editMode, 'o_tnq_dash_dragging': this.props.dragging}">
+            <div class="o_tnq_dash_gadget_header d-flex align-items-center gap-1 px-3 pt-2"
+                 t-on-pointerdown="(ev) => this.onHeaderPointerDown(ev)">
+                <i t-if="this.props.editMode" class="oi text-muted o_tnq_dash_handle" data-icon="drag_indicator"/>
+                <span class="o_tnq_dash_gadget_title flex-grow-1 text-truncate fw-bold" t-att-title="this.title" t-out="this.title"/>
+                <t t-if="this.props.editMode">
+                    <button class="btn btn-link btn-sm p-0 text-muted o_tnq_dash_configure" title="Configure"
+                            t-on-click="() => this.props.onConfigure(this.props.item)">
+                        <i class="oi" data-icon="settings"/>
+                    </button>
+                    <button class="btn btn-link btn-sm p-0 text-muted o_tnq_dash_remove" title="Remove"
+                            t-on-click="() => this.props.onRemove(this.props.item)">
+                        <i class="oi" data-icon="delete"/>
+                    </button>
+                </t>
+                <button t-elif="this.props.item.item_type !== 'text'" class="btn btn-link btn-sm p-0 text-muted o_tnq_dash_refresh"
+                        title="Refresh" t-on-click="() => this.load()">
+                    <i class="oi" t-att-class="{'o_tnq_dash_spin': this.state.loading}" data-icon="refresh"/>
+                </button>
+            </div>
+            <div class="o_tnq_dash_gadget_body px-3 pb-2 pt-1">
+                <div t-if="this.state.loading and !this.state.payload" class="o_tnq_dash_skeleton">
+                    <div class="o_tnq_dash_skeleton_line w-50"/>
+                    <div class="o_tnq_dash_skeleton_line w-75"/>
+                    <div class="o_tnq_dash_skeleton_block"/>
+                </div>
+                <div t-elif="this.state.error" class="o_tnq_dash_error d-flex flex-column align-items-center justify-content-center text-center h-100 gap-1">
+                    <i class="oi oi-lg text-warning" data-icon="warning"/>
+                    <span class="small" t-out="this.state.error"/>
+                    <span t-if="this.state.detail" class="small text-muted text-break" t-out="this.state.detail"/>
+                    <button class="btn btn-link btn-sm" t-on-click="() => this.load()">Retry</button>
+                </div>
+                <t t-elif="this.renderer">
+                    <t t-component="this.renderer" payload="this.state.payload" config="this.props.item.config or {}"/>
+                </t>
+                <div t-else="" class="o_tnq_dash_empty">Unsupported data</div>
+            </div>
+            <div t-if="this.props.editMode" class="o_tnq_dash_resize" title="Resize"
+                 t-on-pointerdown="(ev) => this.onResizePointerDown(ev)"/>
+        </div>
+    </t>
+
+</templates>

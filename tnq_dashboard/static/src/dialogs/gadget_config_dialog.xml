@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tnq_dashboard.GadgetConfigDialog">
+        <Dialog title="this.title" size="'lg'">
+            <div class="o_tnq_dash_config">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-bold" for="tnq_dash_cfg_name">Title</label>
+                        <input id="tnq_dash_cfg_name" class="form-control o_tnq_dash_cfg_name" type="text"
+                               t-att-placeholder="this.source ? this.source.name : 'Gadget title'"
+                               t-att-value="this.state.name" t-on-input="(ev) => this.state.name = ev.target.value"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold" for="tnq_dash_cfg_refresh">Auto refresh (minutes)</label>
+                        <input id="tnq_dash_cfg_refresh" class="form-control" type="number" min="0"
+                               t-att-value="this.state.refresh_interval" t-on-change="(ev) => this.state.refresh_interval = ev.target.value"/>
+                    </div>
+                </div>
+
+                <!-- Data source gadget -->
+                <t t-if="this.state.item_type === 'source'">
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold" for="tnq_dash_cfg_source">Data source</label>
+                            <select id="tnq_dash_cfg_source" class="form-select o_tnq_dash_cfg_source" t-on-change="(ev) => this.onSourceChange(ev)">
+                                <option value="" t-att-selected="!this.state.source_id">Select a data source...</option>
+                                <optgroup t-foreach="this.sourceGroups" t-as="group" t-key="group.category" t-att-label="group.category">
+                                    <option t-foreach="group.sources" t-as="source" t-key="source.id" t-att-value="source.id"
+                                            t-att-selected="source.id === this.state.source_id" t-out="source.name"/>
+                                </optgroup>
+                            </select>
+                            <div t-if="this.source and this.source.description" class="form-text" t-out="this.source.description"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold" for="tnq_dash_cfg_display">Display</label>
+                            <select id="tnq_dash_cfg_display" class="form-select o_tnq_dash_cfg_display" t-on-change="(ev) => this.state.display = ev.target.value">
+                                <option t-foreach="this.displayOptions" t-as="option" t-key="option[0]" t-att-value="option[0]"
+                                        t-att-selected="option[0] === this.state.display" t-out="option[1]"/>
+                            </select>
+                        </div>
+                    </div>
+                    <div t-if="this.isReadGroup" class="row g-3 mt-1">
+                        <div class="col-md-4">
+                            <label class="form-label" for="tnq_dash_cfg_groupby">Group by</label>
+                            <select id="tnq_dash_cfg_groupby" class="form-select" t-on-change="(ev) => this.state.groupby = ev.target.value">
+                                <option value="" t-att-selected="!this.state.groupby">
+                                    <t t-if="this.source.groupby">Source default (<t t-out="this.fieldLabel(this.source.groupby.split(':')[0])"/>)</t>
+                                    <t t-else="">No grouping (single number)</t>
+                                </option>
+                                <option t-foreach="this.groupbyOptions" t-as="field" t-key="field.name" t-att-value="field.name"
+                                        t-att-selected="field.name === this.state.groupby" t-out="field.string"/>
+                            </select>
+                        </div>
+                        <div t-if="this.isDateGroupby" class="col-md-2">
+                            <label class="form-label" for="tnq_dash_cfg_gran">Interval</label>
+                            <select id="tnq_dash_cfg_gran" class="form-select" t-on-change="(ev) => this.state.granularity = ev.target.value">
+                                <option t-foreach="this.granularities" t-as="gran" t-key="gran[0]" t-att-value="gran[0]"
+                                        t-att-selected="gran[0] === this.state.granularity" t-out="gran[1]"/>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="tnq_dash_cfg_measure">Measure</label>
+                            <div class="d-flex gap-1">
+                                <select id="tnq_dash_cfg_measure" class="form-select" t-on-change="(ev) => this.state.measure = ev.target.value">
+                                    <option value="" t-att-selected="!this.state.measure">Source default</option>
+                                    <option value="__count" t-att-selected="this.state.measure === '__count'">Count</option>
+                                    <option t-foreach="this.measureOptions" t-as="field" t-key="field.name" t-att-value="field.name"
+                                            t-att-selected="field.name === this.state.measure" t-out="field.string"/>
+                                </select>
+                                <select t-if="this.state.measure and this.state.measure !== '__count'" class="form-select w-auto"
+                                        t-on-change="(ev) => this.state.aggregate = ev.target.value">
+                                    <option value="sum" t-att-selected="this.state.aggregate === 'sum'">Sum</option>
+                                    <option value="avg" t-att-selected="this.state.aggregate === 'avg'">Average</option>
+                                    <option value="max" t-att-selected="this.state.aggregate === 'max'">Max</option>
+                                    <option value="min" t-att-selected="this.state.aggregate === 'min'">Min</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" for="tnq_dash_cfg_limit">Max groups</label>
+                            <input id="tnq_dash_cfg_limit" class="form-control" type="number" min="1" placeholder="12"
+                                   t-att-value="this.state.limit" t-on-change="(ev) => this.state.limit = ev.target.value"/>
+                        </div>
+                    </div>
+                    <div t-if="this.showTarget" class="row g-3 mt-1">
+                        <div class="col-md-4">
+                            <label class="form-label" for="tnq_dash_cfg_target">Target</label>
+                            <input id="tnq_dash_cfg_target" class="form-control" type="number" step="any"
+                                   t-att-value="this.state.target" t-on-change="(ev) => this.state.target = ev.target.value"/>
+                        </div>
+                        <div t-if="this.state.display === 'gauge' or (this.state.display === 'auto' and this.source and this.source.payload_type === 'gauge')" class="col-md-4">
+                            <label class="form-label" for="tnq_dash_cfg_max">Gauge maximum</label>
+                            <input id="tnq_dash_cfg_max" class="form-control" type="number" step="any" placeholder="100"
+                                   t-att-value="this.state.max" t-on-change="(ev) => this.state.max = ev.target.value"/>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <div class="form-check">
+                                <input id="tnq_dash_cfg_lower" class="form-check-input" type="checkbox"
+                                       t-att-checked="this.state.lower_is_better" t-on-change="(ev) => this.state.lower_is_better = ev.target.checked"/>
+                                <label class="form-check-label" for="tnq_dash_cfg_lower">Lower is better</label>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Filter results gadget -->
+                <t t-elif="this.state.item_type === 'records'">
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Model</label>
+                            <ModelSelector value="this.state.res_model_label" onModelSelected.bind="this.onModelSelected"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="tnq_dash_cfg_rec_limit">Records shown</label>
+                            <input id="tnq_dash_cfg_rec_limit" class="form-control" type="number" min="1" max="200"
+                                   t-att-value="this.state.rec_limit" t-on-change="(ev) => this.state.rec_limit = ev.target.value"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="tnq_dash_cfg_date_field">Period filter on</label>
+                            <select id="tnq_dash_cfg_date_field" class="form-select" t-on-change="(ev) => this.state.date_field = ev.target.value">
+                                <option value="" t-att-selected="!this.state.date_field">Not filtered</option>
+                                <option t-foreach="this.dateFields" t-as="field" t-key="field.name" t-att-value="field.name"
+                                        t-att-selected="field.name === this.state.date_field" t-out="field.string"/>
+                            </select>
+                        </div>
+                    </div>
+                    <t t-if="this.state.res_model">
+                        <label class="form-label fw-bold mt-3">Filter</label>
+                        <div class="border rounded p-2">
+                            <DomainSelector t-key="this.state.res_model" resModel="this.state.res_model" domain="this.state.domain"
+                                            readonly="false" isDebugMode="false" update="(domain) => this.state.domain = domain"/>
+                        </div>
+                        <label class="form-label fw-bold mt-3">Columns</label>
+                        <div class="d-flex flex-wrap gap-1 align-items-center">
+                            <span t-foreach="this.state.fields" t-as="fname" t-key="fname" class="badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1">
+                                <a href="#" class="text-muted" title="Move left" t-on-click.prevent="() => this.moveField(fname_index, -1)">‹</a>
+                                <t t-out="this.fieldLabel(fname)"/>
+                                <a href="#" class="text-muted" title="Move right" t-on-click.prevent="() => this.moveField(fname_index, 1)">›</a>
+                                <a href="#" class="text-danger" title="Remove" t-on-click.prevent="() => this.removeField(fname)">×</a>
+                            </span>
+                            <select class="form-select form-select-sm w-auto" t-on-change="(ev) => this.addField(ev)">
+                                <option value="">Add a column...</option>
+                                <option t-foreach="this.listableFields" t-as="field" t-key="field.name" t-att-value="field.name" t-out="field.string"/>
+                            </select>
+                        </div>
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label class="form-label" for="tnq_dash_cfg_order">Sort by</label>
+                                <div class="d-flex gap-1">
+                                    <select id="tnq_dash_cfg_order" class="form-select" t-on-change="(ev) => this.state.order_field = ev.target.value">
+                                        <option value="" t-att-selected="!this.state.order_field">Default order</option>
+                                        <t t-foreach="this.sortedFields" t-as="field" t-key="field.name">
+                                            <option t-if="field.sortable" t-att-value="field.name" t-att-selected="field.name === this.state.order_field" t-out="field.string"/>
+                                        </t>
+                                    </select>
+                                    <select t-if="this.state.order_field" class="form-select w-auto" t-on-change="(ev) => this.state.order_dir = ev.target.value">
+                                        <option value="asc" t-att-selected="this.state.order_dir === 'asc'">Ascending</option>
+                                        <option value="desc" t-att-selected="this.state.order_dir === 'desc'">Descending</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+
+                <!-- Text gadget -->
+                <t t-else="">
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold" for="tnq_dash_cfg_text">Text (Markdown)</label>
+                            <textarea id="tnq_dash_cfg_text" class="form-control o_tnq_dash_cfg_text font-monospace" rows="10"
+                                      t-att-value="this.state.text" t-on-input="(ev) => this.state.text = ev.target.value"/>
+                            <div class="form-text"># Heading, **bold**, *italic*, `code`, - list, [link](https://...)</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Preview</label>
+                            <div class="border rounded p-2 o_tnq_dash_text" t-out="this.textPreview"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_tnq_dash_cfg_save" t-att-disabled="this.state.saving" t-on-click="() => this.save()">Save</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

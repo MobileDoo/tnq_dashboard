@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- First entry of the Optimize root menu, hence its landing page -->
+    <menuitem id="menu_tnq_dashboards" name="Dashboards" parent="tnq_base.menu_tnq_root" sequence="1"/>
+    <menuitem id="menu_tnq_dashboard_my" name="My dashboards" parent="menu_tnq_dashboards"
+              action="action_tnq_dashboard_client" sequence="1"/>
+    <menuitem id="menu_tnq_dashboard_manage" name="Manage dashboards" parent="menu_tnq_dashboards"
+              action="action_tnq_dashboard_list" sequence="10"/>
+    <menuitem id="menu_tnq_dashboard_templates" name="Templates" parent="menu_tnq_dashboards"
+              action="action_tnq_dashboard_templates" sequence="20"
+              groups="tnq_base.group_executive,base.group_system"/>
+</odoo>

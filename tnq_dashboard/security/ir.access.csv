@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_tnq_dashboard_user_read,dashboard: read own / shared / templates,tnq.dashboard,base.group_user,r,"['|', '|', '|', ('owner_id', '=', user.id), ('is_template', '=', True), ('share_user_ids', 'in', [user.id]), ('share_group_ids', 'in', user.all_group_ids.ids)]"
+access_tnq_dashboard_user_own,dashboard: owner manages own dashboards,tnq.dashboard,base.group_user,crud,"[('owner_id', '=', user.id), ('is_template', '=', False)]"
+access_tnq_dashboard_exec_template,dashboard: executives manage templates,tnq.dashboard,tnq_base.group_executive,crud,"[('is_template', '=', True)]"
+access_tnq_dashboard_admin,dashboard: administrators,tnq.dashboard,base.group_system,crud,
+access_tnq_dashboard_item_read,gadget: read when the dashboard is readable,tnq.dashboard.item,base.group_user,r,"[('dashboard_id', 'access', 'read')]"
+access_tnq_dashboard_item_write,gadget: manage when the dashboard is editable,tnq.dashboard.item,base.group_user,crud,"[('dashboard_id', 'access', 'write')]"
+access_tnq_dashboard_item_admin,gadget: administrators,tnq.dashboard.item,base.group_system,crud,
